@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayStation Store | PS5 • PS4 • PS Plus</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg class="ps-logo-svg" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.5 2C18.5 2 13 2 13 8.5V26L18.5 24V9.5C18.5 8 19.5 7.5 20.5 7.8C21.5 8.1 22 9 22 10.5V16L27.5 14V8C27.5 4 23.5 2 18.5 2Z" fill="white"/>
+          <path d="M13 20L0 24.5V28L13 23.5V20Z" fill="white"/>
+          <path d="M27.5 18L22 20V24L35 20V16.5L27.5 18Z" fill="white"/>
+          <text x="40" y="22" fill="white" font-family="Inter" font-weight="800" font-size="14" letter-spacing="2">STORE</text>
+        </svg>
+      </div>
+
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar jogos, add-ons, PS Plus..." autocomplete="off" />
+        <button class="search-clear" id="searchClear" style="display:none"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn wishlist-btn" title="Lista de desejos" onclick="toggleWishlistPanel()">
+          <i class="fas fa-heart"></i>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+        <button class="nav-btn cart-btn" title="Carrinho" onclick="toggleCartPanel()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <div class="nav-avatar" onclick="toggleUserMenu()">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=gamer" alt="Avatar" />
+          <span>GamerBR</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <!-- SUB-NAV -->
+    <div class="sub-nav" id="subNav">
+      <ul>
+        <li><a href="#" class="active" data-section="home" onclick="navigate('home', this)"><i class="fas fa-home"></i> Início</a></li>
+        <li><a href="#" data-section="all" onclick="navigate('all', this)"><i class="fas fa-gamepad"></i> Todos os Jogos</a></li>
+        <li><a href="#" data-section="ps5" onclick="navigate('ps5', this)"><i class="fas fa-playstation"></i> PS5</a></li>
+        <li><a href="#" data-section="ps4" onclick="navigate('ps4', this)">PS4</a></li>
+        <li><a href="#" data-section="psplus" onclick="navigate('psplus', this)"><i class="fas fa-crown"></i> PS Plus</a></li>
+        <li><a href="#" data-section="action" onclick="navigate('action', this)">Ação</a></li>
+        <li><a href="#" data-section="rpg" onclick="navigate('rpg', this)">RPG</a></li>
+        <li><a href="#" data-section="sports" onclick="navigate('sports', this)">Esportes</a></li>
+        <li><a href="#" data-section="adventure" onclick="navigate('adventure', this)">Aventura</a></li>
+        <li><a href="#" data-section="shooter" onclick="navigate('shooter', this)">Shooter</a></li>
+        <li><a href="#" data-section="racing" onclick="navigate('racing', this)">Corrida</a></li>
+        <li><a href="#" data-section="deals" onclick="navigate('deals', this)"><i class="fas fa-tag"></i> Promoções</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+    <ul>
+      <li><a href="#" onclick="navigate('home', this); toggleMobileMenu()"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="#" onclick="navigate('all', this); toggleMobileMenu()"><i class="fas fa-gamepad"></i> Todos os Jogos</a></li>
+      <li><a href="#" onclick="navigate('ps5', this); toggleMobileMenu()">PS5</a></li>
+      <li><a href="#" onclick="navigate('ps4', this); toggleMobileMenu()">PS4</a></li>
+      <li><a href="#" onclick="navigate('psplus', this); toggleMobileMenu()"><i class="fas fa-crown"></i> PS Plus</a></li>
+      <li><a href="#" onclick="navigate('deals', this); toggleMobileMenu()"><i class="fas fa-tag"></i> Promoções</a></li>
+    </ul>
+  </div>
+  <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+
+  <!-- MAIN -->
+  <main id="mainContent">
+
+    <!-- HOME SECTION -->
+    <section id="section-home" class="section active">
+
+      <!-- HERO SLIDER -->
+      <div class="hero-slider" id="heroSlider">
+        <div class="slides-wrapper" id="slidesWrapper">
+          <!-- Slides gerados pelo JS -->
+        </div>
+        <button class="slide-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="slide-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+
+      <!-- PS PLUS BANNER -->
+      <div class="psplus-banner">
+        <div class="psplus-content">
+          <div class="psplus-left">
+            <i class="fas fa-crown"></i>
+            <div>
+              <h3>PlayStation Plus</h3>
+              <p>Jogos grátis todo mês, multiplayer online e descontos exclusivos</p>
+            </div>
+          </div>
+          <div class="psplus-tiers">
+            <div class="tier essential">
+              <span class="tier-name">Essential</span>
+              <span class="tier-price">R$49,90<small>/mês</small></span>
+            </div>
+            <div class="tier extra">
+              <span class="tier-name">Extra</span>
+              <span class="tier-price">R$74,90<small>/mês</small></span>
+            </div>
+            <div class="tier premium">
+              <span class="tier-name">Premium</span>
+              <span class="tier-price">R$99,90<small>/mês</small></span>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="navigate('psplus')">Assinar agora</button>
+        </div>
+      </div>
+
+      <!-- FEATURED SECTION -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2>🔥 Em Destaque</h2>
+          <a href="#" class="see-all" onclick="navigate('all')">Ver todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="games-scroll" id="featuredGames"></div>
+      </div>
+
+      <!-- NEW RELEASES -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2>🆕 Lançamentos</h2>
+          <a href="#" class="see-all" onclick="navigate('all')">Ver todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="games-scroll" id="newGames"></div>
+      </div>
+
+      <!-- DEALS -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2>🏷️ Melhores Promoções</h2>
+          <a href="#" class="see-all" onclick="navigate('deals')">Ver todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="games-scroll" id="dealsGames"></div>
+      </div>
+
+      <!-- PS5 EXCLUSIVES -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2><span class="ps5-badge-sm">PS5</span> Exclusivos</h2>
+          <a href="#" class="see-all" onclick="navigate('ps5')">Ver todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="games-scroll" id="ps5Games"></div>
+      </div>
+
+      <!-- PS PLUS FREE -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2><i class="fas fa-crown" style="color:#f7c94b"></i> Grátis com PS Plus</h2>
+          <a href="#" class="see-all" onclick="navigate('psplus')">Ver todos <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="games-scroll" id="plusGames"></div>
+      </div>
+
+    </section>
+
+    <!-- ALL GAMES SECTION -->
+    <section id="section-all" class="section">
+      <div class="catalog-header">
+        <h1 id="catalogTitle">Todos os Jogos</h1>
+        <div class="catalog-controls">
+          <div class="filter-group">
+            <label>Plataforma</label>
+            <select id="platformFilter" onchange="applyFilters()">
+              <option value="">Todas</option>
+              <option value="PS5">PS5</option>
+              <option value="PS4">PS4</option>
+              <option value="PS4/PS5">PS4/PS5</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Gênero</label>
+            <select id="genreFilter" onchange="applyFilters()">
+              <option value="">Todos</option>
+              <option value="Ação">Ação</option>
+              <option value="RPG">RPG</option>
+              <option value="Aventura">Aventura</option>
+              <option value="Esportes">Esportes</option>
+              <option value="Shooter">Shooter</option>
+              <option value="Corrida">Corrida</option>
+              <option value="Luta">Luta</option>
+              <option value="Estratégia">Estratégia</option>
+              <option value="Plataforma">Plataforma</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Ordenar por</label>
+            <select id="sortFilter" onchange="applyFilters()">
+              <option value="featured">Destaques</option>
+              <option value="name_asc">A–Z</option>
+              <option value="name_desc">Z–A</option>
+              <option value="price_asc">Menor preço</option>
+              <option value="price_desc">Maior preço</option>
+              <option value="rating">Avaliação</option>
+              <option value="newest">Mais recentes</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Promoções</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="discountFilter" onchange="applyFilters()">
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+          <div class="view-toggle">
+            <button onclick="setView('grid')" id="viewGrid" class="active"><i class="fas fa-th"></i></button>
+            <button onclick="setView('list')" id="viewList"><i class="fas fa-list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="results-info" id="resultsInfo"></div>
+      <div class="games-grid" id="catalogGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- DEALS SECTION -->
+    <section id="section-deals" class="section">
+      <div class="deals-hero">
+        <h1><i class="fas fa-tag"></i> Promoções da Semana</h1>
+        <p>Economize em centenas de títulos incríveis</p>
+        <div class="deal-timer">
+          <span>Termina em:</span>
+          <div class="timer" id="dealTimer">
+            <div class="time-block"><span id="tDays">00</span><small>dias</small></div>
+            <div class="time-block"><span id="tHours">00</span><small>horas</small></div>
+            <div class="time-block"><span id="tMins">00</span><small>min</small></div>
+            <div class="time-block"><span id="tSecs">00</span><small>seg</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="games-grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- PS PLUS SECTION -->
+    <section id="section-psplus" class="section">
+      <div class="psplus-hero">
+        <div class="psplus-hero-inner">
+          <i class="fas fa-crown psplus-crown"></i>
+          <h1>PlayStation Plus</h1>
+          <p>A melhor experiência gaming começa aqui</p>
+        </div>
+      </div>
+      <div class="psplus-plans">
+        <div class="plan-card essential">
+          <div class="plan-badge">Essential</div>
+          <div class="plan-price">R$49,90<small>/mês</small></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Multiplayer online</li>
+            <li><i class="fas fa-check"></i> 2-3 jogos grátis por mês</li>
+            <li><i class="fas fa-check"></i> Descontos exclusivos</li>
+            <li><i class="fas fa-check"></i> 100GB de armazenamento na nuvem</li>
+          </ul>
+          <button class="btn-primary">Assinar Essential</button>
+        </div>
+        <div class="plan-card extra popular">
+          <div class="popular-tag">Mais Popular</div>
+          <div class="plan-badge">Extra</div>
+          <div class="plan-price">R$74,90<small>/mês</small></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Tudo do Essential</li>
+            <li><i class="fas fa-check"></i> +400 jogos PS4/PS5</li>
+            <li><i class="fas fa-check"></i> Catálogo de jogos</li>
+            <li><i class="fas fa-check"></i> Títulos exclusivos</li>
+          </ul>
+          <button class="btn-primary btn-gold">Assinar Extra</button>
+        </div>
+        <div class="plan-card premium">
+          <div class="plan-badge">Premium</div>
+          <div class="plan-price">R$99,90<small>/mês</small></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Tudo do Extra</li>
+            <li><i class="fas fa-check"></i> +700 jogos no total</li>
+            <li><i class="fas fa-check"></i> Clássicos PS1/PS2/PSP</li>
+            <li><i class="fas fa-check"></i> Streaming de jogos</li>
+            <li><i class="fas fa-check"></i> Demos com tempo limitado</li>
+          </ul>
+          <button class="btn-primary">Assinar Premium</button>
+        </div>
+      </div>
+      <div class="content-section" style="margin-top:3rem">
+        <div class="section-header">
+          <h2>Jogos Incluídos Este Mês</h2>
+        </div>
+        <div class="games-grid" id="psPlusGrid"></div>
+      </div>
+    </section>
+
+    <!-- SEARCH RESULTS -->
+    <section id="section-search" class="section">
+      <div class="catalog-header">
+        <h1 id="searchTitle">Resultados da busca</h1>
+      </div>
+      <div class="results-info" id="searchResultsInfo"></div>
+      <div class="games-grid" id="searchGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- GAME MODAL -->
+  <div class="modal-overlay" id="gameModal" onclick="closeModal(event)">
+    <div class="modal-content" id="modalContent">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- CART PANEL -->
+  <div class="side-panel" id="cartPanel">
+    <div class="panel-header">
+      <h3><i class="fas fa-shopping-cart"></i> Carrinho</h3>
+      <button onclick="toggleCartPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-body" id="cartBody">
+      <div class="empty-panel">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Seu carrinho está vazio</p>
+      </div>
+    </div>
+    <div class="panel-footer" id="cartFooter" style="display:none">
+      <div class="total-row">
+        <span>Total</span>
+        <span id="cartTotal">R$0,00</span>
+      </div>
+      <button class="btn-primary full-width" onclick="checkout()">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <!-- WISHLIST PANEL -->
+  <div class="side-panel" id="wishlistPanel">
+    <div class="panel-header">
+      <h3><i class="fas fa-heart"></i> Lista de Desejos</h3>
+      <button onclick="toggleWishlistPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-body" id="wishlistBody">
+      <div class="empty-panel">
+        <i class="fas fa-heart"></i>
+        <p>Sua lista de desejos está vazia</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>PlayStation Store</h4>
+        <ul>
+          <li><a href="#">PS5 Jogos</a></li>
+          <li><a href="#">PS4 Jogos</a></li>
+          <li><a href="#">Promoções</a></li>
+          <li><a href="#">Novidades</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>PlayStation Plus</h4>
+        <ul>
+          <li><a href="#">Essential</a></li>
+          <li><a href="#">Extra</a></li>
+          <li><a href="#">Premium</a></li>
+          <li><a href="#">Jogos do mês</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#">Central de ajuda</a></li>
+          <li><a href="#">Fale conosco</a></li>
+          <li><a href="#">Status dos serviços</a></li>
+          <li><a href="#">Conta PSN</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Redes Sociais</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitch"></i></a>
+          <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PlayStation Store Brasil. Projeto educacional — não afiliado à Sony Interactive Entertainment.</p>
+      <p>Todos os direitos das marcas pertencem a seus respectivos proprietários.</p>
+    </div>
+  </footer>
+
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
